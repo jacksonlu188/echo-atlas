@@ -1,50 +1,77 @@
-# Echo Atlas — Spot the Difference
+# Echo Atlas · 回声图鉴
 
-[![make.fun bounty](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/c/best-spot-the-difference-game-20261216-0400)
-[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/jacksonlu188/echo-atlas/rank.svg)](https://make.fun/c/best-spot-the-difference-game-20261216-0400)
-[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/jacksonlu188/echo-atlas/reward.svg)](https://make.fun/c/best-spot-the-difference-game-20261216-0400)
+**Eight painted worlds, each with a dishonest twin.**
 
-Eight painted worlds, each with a dishonest twin.
+A spot-the-difference game where every picture is painted by code, on the spot.
+No image files, no audio files, no network — one self-contained
+`game/index.html` (Canvas 2D + WebAudio + localStorage).
 
-**Echo Atlas** is a spot-the-difference game where every scene is painted
-live on canvas — layered gradients, silhouettes, glow and drifting petals,
-snow or bubbles. No image assets, no network, no build step: one HTML file
-holds the art engine, 30+ object painters, eight worlds and the full game.
+## How to play
 
-## Worlds (10 differences each)
+Two near-identical pictures sit side by side (stacked on phones). Tap a
+difference on either picture and both sides get ringed. The HUD counts how
+many lies remain; find them all to complete the atlas page and earn up to
+three stars per world (24 total).
 
-1. **Kyoto in Bloom** — torii gate, pagoda, bridge cat
-2. **Venice at Dusk** — gondolas, cafe sign, a missing moon
-3. **Coral Kingdom** — a whale that turns around, shy shells
-4. **The Observatory** — ringed planet, rocket, a lying clock
-5. **Paris Cafe Morning** — stolen umbrella, growing coffee cup
-6. **Aurora Village** — green fire in the sky, snowman scarf
-7. **The Autumn Library** — towers of books, one smug cat
-8. **Desert Oasis** — palms, a caravan boat, a shrinking sun
+Differences are generated, never hand-placed: something vanishes, changes
+colour, grows/shrinks, shifts position, swaps a detail, or an extra object
+appears in the twin. Every lie's coordinates are recorded for hit-testing,
+hints, and markers — and because scenes are seeded, no two rounds match
+(except the Daily, which is deliberately the same for everyone).
 
-## Modes & systems
+## The eight worlds
 
-- **Classic** — beat the clock, build combos, earn grades D–S and stars
-- **⚡ Blitz** — 90 seconds across endless worlds; finds add time, clears add 500
-- **🍃 Zen** — no penalties, just looking
-- **📅 Daily Echo** — a seeded world + difference set, same for everyone each day
-- **Difficulty** — Easy (6 differences, 5 hints), Normal (10, 3 hints),
-  Hard (10, 1 hint, tighter radius, 1.5× score)
-- Combos, hints that pulse around a hiding difference, magnifier lens,
-  particle bursts, synthesised music & sound effects (WebAudio)
-- 10 achievements, local leaderboard with name entry, per-world stars/best
-  scores, settings (music/SFX volume, particles, lens, high-contrast rings,
-  reduced motion) — all persisted in `localStorage`
-- Full keyboard play (arrows + Tab + Enter), touch friendly, responsive
+1. **Kyoto Dawn** 京都清晨 — pagodas, cherry blossom, paper lanterns
+2. **Coral Reef** 珊瑚礁 — fish, turtles, jellyfish, god-rays
+3. **Alpine Peaks** 阿尔卑斯 — snowcaps, cabins, a snowman
+4. **Desert Oasis** 沙漠绿洲 — palms, a camel, tents
+5. **Aurora Night** 北极光 — animated aurora, owls, a fox
+6. **Venice Canal** 威尼斯运河 — boats, bridges, canal houses
+7. **Autumn Forest** 秋日森林 — maples, mushrooms, falling leaves
+8. **Star Harbor** 星港夜市 — lanterns, fireworks, night boats
 
-## Run it
+Each world is procedurally painted: gradient sky, celestial body, two
+parallax silhouette ridges, ground/water with ripples, speckle texture,
+soft shadows and a vignette — then a cast of ~30 hand-coded canvas
+creatures and objects (birds flap, fish wiggle, fireworks bloom, lanterns
+glow).
+
+## Modes
+
+- **Classic Atlas** — no clock, misses cost 30 points, 3 hints.
+- **Timed Sprint** — 90-second countdown; a find adds 4s, a miss costs 5s.
+- **Zen** — no penalties, no clock, unlimited hints. Just look.
+- **Daily Challenge** — date-seeded puzzle, identical for every player
+  that day, world rotates daily.
+
+## Features
+
+- Atlas map with live painted thumbnails, per-world star ratings, best scores
+- Combo scoring (+25 per combo step), accuracy/time/miss/hint result card
+- Hint system with a golden pulse ring (limited, mode-dependent)
+- Difficulty: Easy 5 / Normal 7 / Hard 9 differences, tap radius scales
+- Synthesised sound: pentatonic find chimes that rise with your combo,
+  miss thud, win arpeggio, optional ambient music — zero audio assets
+- Particle bursts on finds, confetti rain on completion
+- Colour-blind friendly markers (diamond + stripe, not colour alone)
+- Bilingual UI (中文 / English), persisted settings and progress
+- Keyboard play: Tab to a canvas, arrows move the reticle, Enter confirms,
+  H for hint, Esc back to map; screen-reader live announcements
+- Responsive: side-by-side on desktop, stacked on phones, touch friendly
+- Miss feedback: shake + vibration (toggleable)
+
+## Tech
+
+- Single static file, no build step, no dependencies, works offline
+- Seeded RNG (mulberry32) → reproducible scenes and the Daily puzzle
+- Scene graph of paintable items; the twin is a mutated clone, so the two
+  pictures are guaranteed identical except for the recorded lies
+- `?shot=start|play|play2|end&seed=N` stages deterministic screenshots
+
+## Run
 
 ```sh
 node serve.ts        # then open http://localhost:8080
 ```
 
-Or open `game/index.html` through any static file server.
-`node main.ts` is the make.fun hand-in: it copies `game/` and
-`screenshots/` to the output directory and writes `dossier.json`.
-
-MIT licensed.
+MIT licensed. Original art, names and code.
